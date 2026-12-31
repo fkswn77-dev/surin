@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+</script>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>수린이의 겨울방학 플래너</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua / Gowun Dodum / Noto Sans KR for cute & clean Korean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF9F0',
+            creamDark: '#F7EEDF',
+            cocoa: '#5B4636',
+            cocoaLight: '#8C725E',
+            pastelPink: '#FFD6E0',
+            pastelPinkDeep: '#FF8FAB',
+            pastelBlue: '#D0E8FF',
+            pastelBlueDeep: '#64A9E8',
+            pastelMint: '#D1F2EB',
+            pastelMintDeep: '#48B59B',
+            pastelLavender: '#E6D9FF',
+            pastelLavenderDeep: '#9B7EDE',
+            pastelYellow: '#FFF3BF',
+            pastelPeach: '#FFE0CC',
+          },
+          fontFamily: {
+            title: ['Jua', 'Noto Sans KR', 'sans-serif'],
+            body: ['Gowun Dodum', 'Noto Sans KR', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #F3ECE0;
+      font-family: 'Gowun Dodum', 'Noto Sans KR', sans-serif;
+      color: #5B4636;
+      margin: 0;
+      padding: 0;
+    }
+    /* 모바일 앱 프레임 (데스크톱에서도 스마트폰 비율로 예쁘게 보이도록) */
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #FFF9F0;
+      position: relative;
+      box-shadow: 0 10px 40px rgba(91, 70, 54, 0.12);
+      padding-bottom: 84px;
+    }
+    /* 부드러운 스크롤 및 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 탭 전환 페이드 애니메이션 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-animate {
+      animation: fadeInUp 0.25s ease-out;
+    }
+    /* 체크박스 커스텀 */
+    .cute-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #D4BFA8;
+      border-radius: 7px;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .cute-checkbox:checked {
+      background-color: #FF8FAB;
+      border-color: #FF8FAB;
+    }
+    .cute-checkbox:checked::after {
+      content: '✓';
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1;
+    }
+    .cute-checkbox.mint:checked {
+      background-color: #48B59B;
+      border-color: #48B59B;
+    }
+    .cute-checkbox.blue:checked {
+      background-color: #64A9E8;
+      border-color: #64A9E8;
+    }
+    .cute-checkbox.lavender:checked {
+      background-color: #9B7EDE;
+      border-color: #9B7EDE;
+    }
+    /* 토스트 알림 */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell flex flex-col">
+    <!-- 상단 헤더 -->
+    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-creamDark px-4 pt-3 pb-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-pastelPink flex items-center justify-center text-xl shadow-sm">
+            ⛄
+          </div>
+          <div>
+            <h1 class="font-title text-xl text-cocoa leading-tight tracking-wide">수린이의 겨울방학 플래너</h1>
+            <p class="text-xs text-cocoaLight">2027.01 ~ 02 · 차곡차곡 쌓이는 나의 하루 ✨</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main id="mainContent" class="flex-1 px-3.5 pt-3.5 pb-6 overflow-x-hidden">
+      <!-- 동적 탭 콘텐츠 렌더링 영역 -->
+    </main>
+
+    <!-- 하단 네비게이션 탭 바 (Bottom Navigation) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-white/95 backdrop-blur-md border-t border-creamDark px-1.5 py-2 flex items-center justify-around shadow-[0_-4px_20px_rgba(91,70,54,0.06)]">
+      <button data-tab="calendar" class="nav-btn flex flex-col items-center justify-center w-1/5 py-1 rounded-2xl transition-all">
+        <span class="text-lg leading-none mb-1">📅</span>
+        <span class="text-[10px] font-bold">달력</span>
+      </button>
+      <button data-tab="weekly" class="nav-btn flex flex-col items-center justify-center w-1/5 py-1 rounded-2xl transition-all">
+        <span class="text-lg leading-none mb-1">🕒</span>
+        <span class="text-[10px] font-bold">주간표</span>
+      </button>
+      <button data-tab="daily" class="nav-btn flex flex-col items-center justify-center w-1/5 py-1 rounded-2xl transition-all">
+        <span class="text-lg leading-none mb-1">✏️</span>
+        <span class="text-[10px] font-bold">일간기록</span>
+      </button>
+      <button data-tab="checklist" class="nav-btn flex flex-col items-center justify-center w-1/5 py-1 rounded-2xl transition-all">
+        <span class="text-lg leading-none mb-1">✅</span>
+        <span class="text-[10px] font-bold">체크리스트</span>
+      </button>
+      <button data-tab="parent" class="nav-btn flex flex-col items-center justify-center w-1/5 py-1 rounded-2xl transition-all">
+        <span class="text-lg leading-none mb-1">👨‍👩‍👧</span>
+        <span class="text-[10px] font-bold">부모점검</span>
+      </button>
+    </nav>
+
+    <!-- 날짜 상세 팝업 모달 (달력에서 날짜 클릭 시) -->
+    <div id="dayModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] hidden items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-cream w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-creamDark max-h-[85vh] overflow-y-auto tab-animate">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 id="modalDateTitle" class="font-title text-xl text-cocoa">2027년 1월 11일 (월)</h3>
+            <p id="modalHolidayBadge" class="text-xs text-rose-500 font-bold mt-0.5 hidden"></p>
+          </div>
+          <button onclick="closeDayModal()" class="w-9 h-9 rounded-full bg-creamDark text-cocoa flex items-center justify-center text-lg hover:bg-pastelPink transition">
+            ✕
+          </button>
+        </div>
+
+        <div id="modalAcademyList" class="space-y-2 mb-4">
+          <!-- 해당 날짜 학원 목록 -->
+        </div>
+
+        <div id="modalSummaryCard" class="bg-white rounded-2xl p-3.5 border border-creamDark mb-4">
+          <!-- 해당 날짜 기록 요약 -->
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="modalGoDailyBtn" class="py-3 rounded-2xl bg-pastelPink text-cocoa font-title text-base shadow-sm active:scale-95 transition">
+            ✏️ 일간 기록 쓰기
+          </button>
+          <button id="modalGoCheckBtn" class="py-3 rounded-2xl bg-pastelMint text-cocoa font-title text-base shadow-sm active:scale-95 transition">
+            ✅ 체크리스트 가기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 토스트 메시지 -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-cocoa text-cream text-xs px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none">
+      저장되었습니다!
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 기본 데이터 & 상수 정의
+    // =========================================================================
+    const STORAGE_PREFIX = 'surin_winter_planner_v1_';
+
+    // 요일 이름 (0: 일 ~ 6: 토)
+    const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+
+    // 공휴일 (2027년 1~2월)
+    const HOLIDAYS = {
+      '2027-01-01': '신정',
+      '2027-02-06': '설날 연휴',
+      '2027-02-07': '설날',
+      '2027-02-08': '설날 연휴',
+      '2027-02-09': '대체공휴일',
+    };
+
+    // 고정 학원 목록
+    const ACADEMIES = [
+      {
+        id: 'kira',
+        name: '키라댄스',
+        short: '키라',
+        days: [1, 3, 5], // 월, 수, 금
+        startHour: 10,
+        endHour: 11,
+        timeText: '10:00~11:00',
+        bgClass: 'bg-pastelPink',
+        textClass: 'text-rose-800',
+        dotClass: 'bg-pastelPinkDeep',
+        borderClass: 'border-pastelPinkDeep',
+        startDate: '2027-01-11',
+        endDate: '2027-02-26',
+        icon: '💃',
+      },
+      {
+        id: 'chungdam',
+        name: '청담어학원',
+        short: '청담',
+        days: [2, 4], // 화, 목
+        startHour: 16,
+        endHour: 19,
+        timeText: '16:00~19:00',
+        bgClass: 'bg-pastelBlue',
+        textClass: 'text-sky-800',
+        dotClass: 'bg-pastelBlueDeep',
+        borderClass: 'border-pastelBlueDeep',
+        startDate: null,
+        endDate: null,
+        icon: '🔤',
+      },
+      {
+        id: 'giparang',
+        name: '기파랑문해원',
+        short: '기파랑',
+        days: [3], // 수
+        startHour: 15,
+        endHour: 19,
+        timeText: '15:00~19:00',
+        bgClass: 'bg-pastelMint',
+        textClass: 'text-emerald-800',
+        dotClass: 'bg-pastelMintDeep',
+        borderClass: 'border-pastelMintDeep',
+        startDate: null,
+        endDate: null,
+        icon: '📚',
+      },
+      {
+        id: 'feynman',
+        name: '파인만수학',
+        short: '파인만',
+        days: [1, 5], // 월, 금
+        startHour: 19,
+        endHour: 22,
+        timeText: '19:00~22:00',
+        bgClass: 'bg-pastelLavender',
+        textClass: 'text-purple-800',
+        dotClass: 'bg-pastelLavenderDeep',
+        borderClass: 'border-pastelLavenderDeep',
+        startDate: null,
+        endDate: null,
+        icon: '📐',
+      },
+      {
+        id: 'ccube',
+        name: '씨큐브 코딩',
+        short: '씨큐브',
+        days: [6], // 토
+        startHour: 15, // 15:30~17:30 (시간대 블록 표시용)
+        endHour: 18,
+        timeText: '15:30~17:30',
+        bgClass: 'bg-pastelPeach',
+        textClass: 'text-orange-800',
+        dotClass: 'bg-orange-400',
+        borderClass: 'border-orange-300',
+        startDate: null,
+        endDate: null,
+        icon: '💻',
+      },
+    ];
+
+    // 일간 시간대 (09:00 ~ 22:00)
+    const TIME_SLOTS = [];
+    for (let h = 9; h < 22; h++) {
+      const start = String(h).padStart(2, '0') + ':00';
+      const end = String(h + 1).padStart(2, '0') + ':00';
+      TIME_SLOTS.push({ hour: h, label: `${start}~${end}` });
+    }
+
+    // 주간 시간표 기본 루틴 (월~일)
+    const WEEKLY_ROUTINE = {
+      1: { // 월
+        9: '기상 & 아침식사', 10: '키라댄스 (10~11)', 11: '귀가 & 휴식', 12: '점심식사',
+        13: '독서 & 숙제', 14: '수학 숙제·복습', 15: '자유시간', 16: '독서 & 휴식',
+        17: '저녁식사', 18: '등원 준비·이동', 19: '파인만수학', 20: '파인만수학', 21: '파인만수학',
+      },
+      2: { // 화
+        9: '기상 & 아침식사', 10: '자습·방학숙제', 11: '수학 복습·숙제', 12: '점심식사',
+        13: '영어 예습·숙제', 14: '자유시간·간식', 15: '등원 이동', 16: '청담어학원',
+        17: '청담어학원', 18: '청담어학원', 19: '저녁식사·휴식', 20: '영어 단어·복습', 21: '취침 준비',
+      },
+      3: { // 수
+        9: '기상 & 아침식사', 10: '키라댄스 (10~11)', 11: '귀가 & 휴식', 12: '점심식사',
+        13: '독서·문해원 준비', 14: '등원 이동', 15: '기파랑문해원', 16: '기파랑문해원',
+        17: '기파랑문해원', 18: '기파랑문해원', 19: '저녁식사·휴식', 20: '문해원 정리·독서', 21: '취침 준비',
+      },
+      4: { // 목
+        9: '기상 & 아침식사', 10: '자습·방학숙제', 11: '수학 복습·숙제', 12: '점심식사',
+        13: '영어 예습·숙제', 14: '자유시간·간식', 15: '등원 이동', 16: '청담어학원',
+        17: '청담어학원', 18: '청담어학원', 19: '저녁식사·휴식', 20: '영어 단어·복습', 21: '취침 준비',
+      },
+      5: { // 금
+        9: '기상 & 아침식사', 10: '키라댄스 (10~11)', 11: '귀가 & 휴식', 12: '점심식사',
+        13: '독서 & 숙제', 14: '수학 숙제·복습', 15: '자유시간', 16: '독서 & 휴식',
+        17: '저녁식사', 18: '등원 준비·이동', 19: '파인만수학', 20: '파인만수학', 21: '파인만수학',
+      },
+      6: { // 토
+        9: '기상 & 아침식사', 10: '자유시간·취미', 11: '코딩 예습·복습', 12: '점심식사',
+        13: '휴식·자유시간', 14: '간식·등원 준비', 15: '씨큐브 코딩 (15:30~)', 16: '씨큐브 코딩',
+        17: '씨큐브 (~17:30)', 18: '저녁식사', 19: '자유시간·휴식', 20: '취미·휴식', 21: '취침 준비',
+      },
+      0: { // 일
+        9: '기상 & 아침식사', 10: '가족시간·나들이', 11: '가족시간·나들이', 12: '점심식사',
+        13: '독서·일기쓰기', 14: '주간 학습 점검', 15: '자유시간·휴식', 16: '자유시간·휴식',
+        17: '저녁식사', 18: '휴식', 19: '다음 주 준비', 20: '독서·휴식', 21: '취침 준비',
+      },
+    };
+
+    // 매일 필수 루틴 체크 항목
+    const DAILY_HABITS = [
+      { id: 'wake', label: '09:00 전 기상 & 아침 식사 챙기기', icon: '🌅' },
+      { id: 'read', label: '매일 독서 30분 이상', icon: '📖', hasBook: true },
+      { id: 'study', label: '오늘 계획한 자습 분량 모두 완료', icon: '📚' },
+      { id: 'wrong', label: '틀린 문제 오답 노트 정리하기', icon: '✏️' },
+      { id: 'stretch', label: '스트레칭 & 물 마시기', icon: '💧' },
+      { id: 'sleep', label: '22:00 이후 책상 정리 & 취침 준비', icon: '🌙' },
+    ];
+
+    // 2027년 1~2월 주차 정의 (월~일 기준)
+    const PARENT_WEEKS = [
+      { id: '2027-W01', label: '1월 1주차 (1/1~1/3)', dates: ['2027-01-01', '2027-01-02', '2027-01-03'] },
+      { id: '2027-W02', label: '1월 2주차 (1/4~1/10)', dates: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09', '2027-01-10'] },
+      { id: '2027-W03', label: '1월 3주차 (1/11~1/17)', dates: ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15', '2027-01-16', '2027-01-17'] },
+      { id: '2027-W04', label: '1월 4주차 (1/18~1/24)', dates: ['2027-01-18', '2027-01-19', '2027-01-20', '2027-01-21', '2027-01-22', '2027-01-23', '2027-01-24'] },
+      { id: '2027-W05', label: '1월 5주차 (1/25~1/31)', dates: ['2027-01-25', '2027-01-26', '2027-01-27', '2027-01-28', '2027-01-29', '2027-01-30', '2027-01-31'] },
+      { id: '2027-W06', label: '2월 1주차 (2/1~2/7)', dates: ['2027-02-01', '2027-02-02', '2027-02-03', '2027-02-04', '2027-02-05', '2027-02-06', '2027-02-07'] },
+      { id: '2027-W07', label: '2월 2주차 (2/8~2/14)', dates: ['2027-02-08', '2027-02-09', '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13', '2027-02-14'] },
+      { id: '2027-W08', label: '2월 3주차 (2/15~2/21)', dates: ['2027-02-15', '2027-02-16', '2027-02-17', '2027-02-18', '2027-02-19', '2027-02-20', '2027-02-21'] },
+      { id: '2027-W09', label: '2월 4주차 (2/22~2/28)', dates: ['2027-02-22', '2027-02-23', '2027-02-24', '2027-02-25', '2027-02-26', '2027-02-27', '2027-02-28'] },
+    ];
+
+    // 부모 주간 핵심 점검 항목
+    const PARENT_CORE_ITEMS = [
+      { id: 'academy', label: '학원 출석 성실히 완료', icon: '🏫' },
+      { id: 'studyGoal', label: '주간 자습 시간 목표 달성', icon: '⏱️' },
+      { id: 'reading', label: '매일 독서 30분 실천', icon: '📖' },
+      { id: 'homework', label: '숙제·오답정리 꼼꼼히 완료', icon: '✏️' },
+      { id: 'routine', label: '규칙적인 기상·취침 생활', icon: '🌙' },
+    ];
+
+    const PARENT_PIN_KEY = STORAGE_PREFIX + 'parent_pin';
+    const PARENT_WEEK_PREFIX = STORAGE_PREFIX + 'parent_week_';
+
+    // =========================================================================
+    // 2. 앱 상태 (State)
+    // =========================================================================
+    let state = {
+      activeTab: 'calendar', // 'calendar' | 'weekly' | 'daily' | 'checklist' | 'parent'
+      calMonth: 1, // 1 or 2 (2027년)
+      selectedDate: '2027-01-11', // 기본값: 키라댄스 개강일
+      weeklyDay: 1, // 1(월) ~ 6(토), 0(일)
+      weeklyViewMode: 'day', // 'day' | 'grid'
+      selectedWeekId: '2027-W03', // 기본값: 1월 3주차(키라 개강 주)
+      parentUnlocked: false, // 부모 PIN 잠금 해제 여부
+    };
+
+    // 오늘 날짜가 2027년 1~2월이면 기본값으로 사용
+    (function initDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth() + 1;
+      const d = now.getDate();
+      if (y === 2027 && (m === 1 || m === 2)) {
+        state.calMonth = m;
+        state.selectedDate = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        state.weeklyDay = now.getDay();
+      }
+    })();
+
+    // =========================================================================
+    // 3. 날짜 / 학원 / 저장소 유틸리티
+    // =========================================================================
+    function parseDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDateKorean(dateStr) {
+      const dt = parseDate(dateStr);
+      const m = dt.getMonth() + 1;
+      const d = dt.getDate();
+      const dow = DAY_NAMES[dt.getDay()];
+      return `${dt.getFullYear()}년 ${m}월 ${d}일 (${dow})`;
+    }
+
+    // 특정 날짜에 해당하는 학원 목록 반환
+    function getAcademiesForDate(dateStr) {
+      const dt = parseDate(dateStr);
+      const dow = dt.getDay();
+      return ACADEMIES.filter((ac) => {
+        if (!ac.days.includes(dow)) return false;
+        if (ac.startDate && dateStr < ac.startDate) return false;
+        if (ac.endDate && dateStr > ac.endDate) return false;
+        return true;
+      });
+    }
+
+    // 특정 날짜 & 시간에 해당하는 학원 반환 (있으면 객체, 없으면 null)
+    function getAcademyAtHour(dateStr, hour) {
+      const list = getAcademiesForDate(dateStr);
+      return list.find((ac) => hour >= ac.startHour && hour < ac.endHour) || null;
+    }
+
+    // localStorage 불러오기 / 저장하기
+    function loadDayData(dateStr) {
+      const raw = localStorage.getItem(STORAGE_PREFIX + dateStr);
+      if (raw) {
+        try {
+          return JSON.parse(raw);
+        } catch (e) {
+          console.error('Parse error', e);
+        }
+      }
+      return {
+        goalHours: 3,
+        goalMins: 0,
+        slots: {}, // { [hour]: { subject, range, mins, done, attended } }
+        habits: {}, // { [habitId]: boolean }
+        bookTitle: '',
+        bookPages: '',
+        academyCheck: {}, // { [acId]: { attend: bool, hw: bool } }
+        review: {
+          bestSubject: '',
+          nextPlan: '',
+          note: '',
+          stars: 0,
+        },
+      };
+    }
+
+    function saveDayData(dateStr, data) {
+      localStorage.setItem(STORAGE_PREFIX + dateStr, JSON.stringify(data));
+      showSaveIndicator();
+    }
+
+    let saveTimeout = null;
+    function showSaveIndicator() {
+      const badge = document.getElementById('saveBadge');
+      if (!badge) return;
+      badge.innerHTML = '<span>✓</span> 저장 완료';
+      badge.classList.add('bg-pastelPink', 'text-rose-800');
+      badge.classList.remove('bg-pastelMint', 'text-emerald-800');
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        badge.innerHTML = '<span>●</span> 저장됨';
+        badge.classList.remove('bg-pastelPink', 'text-rose-800');
+        badge.classList.add('bg-pastelMint', 'text-emerald-800');
+      }, 1000);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 1500);
+    }
+
+    // 실제 총 자습 시간(분) 계산
+    function calcTotalStudyMins(data) {
+      let total = 0;
+      if (!data.slots) return 0;
+      Object.values(data.slots).forEach((s) => {
+        const m = parseInt(s.mins, 10);
+        if (!isNaN(m) && m > 0) total += m;
+      });
+      return total;
+    }
+
+    function formatMins(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return `${h}시간 ${m}분`;
+      if (h > 0) return `${h}시간 0분`;
+      return `${m}분`;
+    }
+
+    // 체크리스트 달성률(%) 계산
+    function calcChecklistProgress(dateStr, data) {
+      const acList = getAcademiesForDate(dateStr);
+      const total = DAILY_HABITS.length + acList.length * 2;
+      let done = 0;
+      DAILY_HABITS.forEach((h) => {
+        if (data.habits && data.habits[h.id]) done++;
+      });
+      acList.forEach((ac) => {
+        const c = (data.academyCheck && data.academyCheck[ac.id]) || {};
+        if (c.attend) done++;
+        if (c.hw) done++;
+      });
+      return {
+        done,
+        total,
+        percent: total > 0 ? Math.round((done / total) * 100) : 0,
+      };
+    }
+
+    // =========================================================================
+    // 4. 탭 전환 및 메인 렌더링
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === tab;
+        if (isActive) {
+          btn.classList.add('bg-pastelPink/60', 'text-cocoa');
+          btn.classList.remove('text-cocoaLight');
+        } else {
+          btn.classList.remove('bg-pastelPink/60', 'text-cocoa');
+          btn.classList.add('text-cocoaLight');
+        }
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      const container = document.getElementById('mainContent');
+      if (state.activeTab === 'calendar') {
+        container.innerHTML = renderCalendarView();
+      } else if (state.activeTab === 'weekly') {
+        container.innerHTML = renderWeeklyView();
+      } else if (state.activeTab === 'daily') {
+        container.innerHTML = renderDailyView();
+      } else if (state.activeTab === 'checklist') {
+        container.innerHTML = renderChecklistView();
+      } else if (state.activeTab === 'parent') {
+        container.innerHTML = renderParentView();
+      }
+    }
+
+    // =========================================================================
+    // 5. 탭 1: 달력 뷰 (2027년 1월 & 2월)
+    // =========================================================================
+    function renderCalendarView() {
+      const year = 2027;
+      const month = state.calMonth;
+      const firstDay = new Date(year, month - 1, 1).getDay(); // 0(일) ~ 6(토)
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      let cellsHtml = '';
+      // 앞쪽 빈 칸
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="min-h-[78px] rounded-xl bg-creamDark/25"></div>`;
+      }
+
+      // 날짜 칸 생성
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dt = new Date(year, month - 1, d);
+        const dow = dt.getDay();
+        const holiday = HOLIDAYS[dateStr];
+        const acList = getAcademiesForDate(dateStr);
+        const isSelected = state.selectedDate === dateStr;
+        const dayData = loadDayData(dateStr);
+        const hasRecord = calcTotalStudyMins(dayData) > 0 || (dayData.review && dayData.review.stars > 0);
+
+        const dayNumColor = holiday || dow === 0
+          ? 'text-rose-500'
+          : dow === 6
+          ? 'text-sky-600'
+          : 'text-cocoa';
+
+        const tagsHtml = acList
+          .map(
+            (ac) =>
+              `<div class="text-[9px] leading-tight px-1 py-0.5 rounded-md font-medium truncate ${ac.bgClass} ${ac.textClass}">${ac.short}</div>`
+          )
+          .join('');
+
+        cellsHtml += `
+          <button onclick="openDayModal('${dateStr}')" class="min-h-[78px] p-1 rounded-xl border text-left flex flex-col gap-0.5 transition active:scale-95 ${
+            isSelected
+              ? 'bg-white border-pastelPinkDeep ring-2 ring-pastelPink'
+              : holiday
+              ? 'bg-rose-50/70 border-rose-100'
+              : 'bg-white border-creamDark hover:border-pastelPinkDeep'
+          }">
+            <div class="flex items-center justify-between w-full px-0.5">
+              <span class="text-xs font-bold ${dayNumColor}">${d}</span>
+              ${hasRecord ? '<span class="w-1.5 h-1.5 rounded-full bg-pastelMintDeep" title="기록 있음"></span>' : ''}
+            </div>
+            ${holiday ? `<div class="text-[8.5px] leading-none text-rose-500 font-bold truncate px-0.5">${holiday}</div>` : ''}
+            ${dateStr === '2027-01-11' ? `<div class="text-[8px] leading-none text-pink-600 font-bold truncate px-0.5">키라개강</div>` : ''}
+            ${dateStr === '2027-02-26' ? `<div class="text-[8px] leading-none text-pink-600 font-bold truncate px-0.5">키라종강</div>` : ''}
+            <div class="flex flex-col gap-0.5 mt-0.5 w-full">
+              ${tagsHtml}
+            </div>
+          </button>
+        `;
+      }
+
+      return `
+        <div class="tab-animate space-y-3.5">
+          <!-- 월 전환 컨트롤 -->
+          <div class="bg-white rounded-3xl p-3 border border-creamDark shadow-sm flex items-center justify-between">
+            <button onclick="changeMonth(1)" class="flex-1 py-2 rounded-2xl font-title text-base transition ${
+              month === 1 ? 'bg-pastelPink text-cocoa shadow-sm' : 'text-cocoaLight hover:bg-cream'
+            }">
+              ❄️ 2027년 1월
+            </button>
+            <div class="w-2"></div>
+            <button onclick="changeMonth(2)" class="flex-1 py-2 rounded-2xl font-title text-base transition ${
+              month === 2 ? 'bg-pastelBlue text-cocoa shadow-sm' : 'text-cocoaLight hover:bg-cream'
+            }">
+              ⛄ 2027년 2월
+            </button>
+          </div>
+
+          <!-- 학원 범례 -->
+          <div class="bg-white rounded-2xl p-2.5 border border-creamDark flex flex-wrap gap-1.5 justify-center">
+            ${ACADEMIES.map(
+              (ac) => `
+              <span class="inline-flex items-center gap-1 text-[10.5px] px-2 py-0.5 rounded-full ${ac.bgClass} ${ac.textClass} font-medium">
+                <span>${ac.icon}</span> ${ac.short}
+              </span>
+            `
+            ).join('')}
+          </div>
+
+          <!-- 달력 본체 -->
+          <div class="bg-white rounded-3xl p-2.5 border border-creamDark shadow-sm">
+            <div class="grid grid-cols-7 gap-1 mb-1.5 text-center">
+              <div class="text-xs font-bold text-rose-500 py-1">일</div>
+              <div class="text-xs font-bold text-cocoa py-1">월</div>
+              <div class="text-xs font-bold text-cocoa py-1">화</div>
+              <div class="text-xs font-bold text-cocoa py-1">수</div>
+              <div class="text-xs font-bold text-cocoa py-1">목</div>
+              <div class="text-xs font-bold text-cocoa py-1">금</div>
+              <div class="text-xs font-bold text-sky-600 py-1">토</div>
+            </div>
+            <div class="grid grid-cols-7 gap-1">
+              ${cellsHtml}
+            </div>
+          </div>
+
+          <!-- 안내 카드 -->
+          <div class="bg-pastelYellow/70 rounded-2xl p-3 border border-amber-200/60 text-xs text-cocoa flex items-start gap-2">
+            <span class="text-base">💡</span>
+            <div>
+              <p class="font-bold">날짜를 터치해 보세요!</p>
+              <p class="text-cocoaLight mt-0.5">해당 날짜의 학원 일정과 공부 기록 요약을 보고, 바로 기록하거나 체크리스트로 이동할 수 있어요.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeMonth(m) {
+      state.calMonth = m;
+      render();
+    }
+
+    function openDayModal(dateStr) {
+      state.selectedDate = dateStr;
+      const modal = document.getElementById('dayModal');
+      const titleEl = document.getElementById('modalDateTitle');
+      const holidayEl = document.getElementById('modalHolidayBadge');
+      const acListEl = document.getElementById('modalAcademyList');
+      const summaryEl = document.getElementById('modalSummaryCard');
+
+      titleEl.textContent = formatDateKorean(dateStr);
+
+      const holiday = HOLIDAYS[dateStr];
+      if (holiday) {
+        holidayEl.textContent = `🎌 ${holiday}`;
+        holidayEl.classList.remove('hidden');
+      } else {
+        holidayEl.classList.add('hidden');
+      }
+
+      const acList = getAcademiesForDate(dateStr);
+      if (acList.length === 0) {
+        acListEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-3.5 border border-creamDark text-center text-sm text-cocoaLight">
+            오늘은 고정 학원 일정이 없는 여유로운 날이에요 🌿
+          </div>
+        `;
+      } else {
+        acListEl.innerHTML = acList
+          .map(
+            (ac) => `
+            <div class="flex items-center justify-between p-3 rounded-2xl border ${ac.bgClass} ${ac.borderClass}/30">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">${ac.icon}</span>
+                <div>
+                  <div class="font-bold text-sm ${ac.textClass}">${ac.name}</div>
+                  <div class="text-xs ${ac.textClass}/80">${ac.timeText}</div>
+                </div>
+              </div>
+              <span class="text-[11px] bg-white/70 px-2 py-0.5 rounded-full font-bold ${ac.textClass}">고정</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      const data = loadDayData(dateStr);
+      const totalMins = calcTotalStudyMins(data);
+      const prog = calcChecklistProgress(dateStr, data);
+      const stars = data.review?.stars || 0;
+
+      summaryEl.innerHTML = `
+        <div class="flex items-center justify-between text-xs mb-2">
+          <span class="text-cocoaLight font-bold">오늘의 기록 요약</span>
+          <span class="text-cocoa font-bold">${'⭐'.repeat(stars)}${'☆'.repeat(5 - stars)}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-center">
+          <div class="bg-cream rounded-xl p-2">
+            <div class="text-[10.5px] text-cocoaLight">실제 자습 시간</div>
+            <div class="font-title text-base text-cocoa">${formatMins(totalMins)}</div>
+          </div>
+          <div class="bg-cream rounded-xl p-2">
+            <div class="text-[10.5px] text-cocoaLight">체크리스트 달성</div>
+            <div class="font-title text-base text-emerald-700">${prog.percent}%</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalGoDailyBtn').onclick = () => {
+        closeDayModal();
+        switchTab('daily');
+      };
+      document.getElementById('modalGoCheckBtn').onclick = () => {
+        closeDayModal();
+        switchTab('checklist');
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDayModal() {
+      const modal = document.getElementById('dayModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      render();
+    }
+
+    // =========================================================================
+    // 6. 탭 2: 주간 시간표 (요일별 & 전체 표 보기)
+    // =========================================================================
+    function renderWeeklyView() {
+      const orderedDays = [1, 2, 3, 4, 5, 6, 0]; // 월~일
+
+      if (state.weeklyViewMode === 'grid') {
+        // 전체 가로 스크롤 표 뷰
+        return `
+          <div class="tab-animate space-y-3">
+            <div class="flex items-center justify-between bg-white rounded-2xl p-2 border border-creamDark">
+              <span class="text-xs font-bold pl-2 text-cocoa">🕒 주간 전체 시간표</span>
+              <button onclick="setWeeklyMode('day')" class="text-xs bg-pastelBlue px-3 py-1.5 rounded-xl font-bold text-sky-900">
+                요일별로 보기
+              </button>
+            </div>
+            <div class="bg-white rounded-3xl p-2.5 border border-creamDark shadow-sm overflow-x-auto no-scrollbar">
+              <table class="w-full min-w-[600px] border-collapse text-center">
+                <thead>
+                  <tr>
+                    <th class="p-1.5 text-[11px] bg-creamDark/60 rounded-tl-xl text-cocoa w-16">시간</th>
+                    ${orderedDays
+                      .map(
+                        (d) =>
+                          `<th class="p-1.5 text-[11px] bg-creamDark/60 ${
+                            d === 0 ? 'text-rose-500 rounded-tr-xl' : d === 6 ? 'text-sky-600' : 'text-cocoa'
+                          }">${DAY_NAMES[d]}</th>`
+                      )
+                      .join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${TIME_SLOTS.map((slot) => {
+                    return `
+                      <tr class="border-t border-creamDark/60">
+                        <td class="p-1.5 text-[10px] font-bold text-cocoaLight bg-cream/60">${String(slot.hour).padStart(2, '0')}:00</td>
+                        ${orderedDays
+                          .map((d) => {
+                            const ac = ACADEMIES.find((a) => a.days.includes(d) && slot.hour >= a.startHour && slot.hour < a.endHour);
+                            const text = WEEKLY_ROUTINE[d][slot.hour] || '';
+                            if (ac) {
+                              return `<td class="p-1 text-[10px] font-bold ${ac.bgClass} ${ac.textClass} border-l border-white">${ac.short}</td>`;
+                            }
+                            const isMeal = text.includes('식사');
+                            return `<td class="p-1 text-[10px] text-cocoaLight border-l border-creamDark/40 ${isMeal ? 'bg-pastelYellow/40' : ''}">${text}</td>`;
+                          })
+                          .join('')}
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-[11px] text-center text-cocoaLight">← 좌우로 밀어서 전체 요일을 확인해 보세요 →</p>
+          </div>
+        `;
+      }
+
+      // 기본: 모바일 최적화 요일별 보기
+      const dayAcList = ACADEMIES.filter((a) => a.days.includes(state.weeklyDay));
+      return `
+        <div class="tab-animate space-y-3">
+          <!-- 상단 모드 전환 -->
+          <div class="flex items-center justify-between bg-white rounded-2xl p-2 border border-creamDark">
+            <span class="text-xs font-bold pl-2 text-cocoa">🕒 시간대별 주간 루틴</span>
+            <button onclick="setWeeklyMode('grid')" class="text-xs bg-creamDark px-3 py-1.5 rounded-xl font-bold text-cocoa">
+              전체 표로 보기
+            </button>
+          </div>
+
+          <!-- 요일 선택 탭 -->
+          <div class="grid grid-cols-7 gap-1 bg-white rounded-2xl p-1.5 border border-creamDark shadow-sm">
+            ${orderedDays
+              .map((d) => {
+                const isActive = state.weeklyDay === d;
+                const colorClass = d === 0 ? 'text-rose-500' : d === 6 ? 'text-sky-600' : 'text-cocoa';
+                return `
+                  <button onclick="setWeeklyDay(${d})" class="py-2 rounded-xl font-title text-sm transition ${
+                    isActive ? 'bg-pastelPink text-cocoa shadow-sm scale-[1.03]' : colorClass + ' hover:bg-cream'
+                  }">
+                    ${DAY_NAMES[d]}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <!-- 선택 요일 학원 요약 배지 -->
+          <div class="flex flex-wrap gap-1.5">
+            ${
+              dayAcList.length > 0
+                ? dayAcList
+                    .map(
+                      (ac) => `
+                  <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-bold ${ac.bgClass} ${ac.textClass} shadow-sm">
+                    <span>${ac.icon}</span> ${ac.name} (${ac.timeText})
+                  </div>
+                `
+                    )
+                    .join('')
+                : `<div class="w-full text-center text-xs text-cocoaLight bg-white py-2 rounded-2xl border border-creamDark">고정 학원이 없는 휴식·자습의 날이에요 🌿</div>`
+            }
+          </div>
+
+          <!-- 시간대별 카드 리스트 -->
+          <div class="space-y-2">
+            ${TIME_SLOTS.map((slot) => {
+              const ac = ACADEMIES.find(
+                (a) => a.days.includes(state.weeklyDay) && slot.hour >= a.startHour && slot.hour < a.endHour
+              );
+              const labelText = WEEKLY_ROUTINE[state.weeklyDay][slot.hour] || '자습 / 자유시간';
+              const isMeal = labelText.includes('식사');
+              const isStudy = labelText.includes('자습') || labelText.includes('복습') || labelText.includes('예습') || labelText.includes('숙제') || labelText.includes('독서');
+
+              let cardClass = 'bg-white border-creamDark';
+              let badgeHtml = '';
+              if (ac) {
+                cardClass = `${ac.bgClass} ${ac.borderClass}/40`;
+                badgeHtml = `<span class="text-[10px] bg-white/80 ${ac.textClass} px-2 py-0.5 rounded-full font-bold">${ac.icon} 학원</span>`;
+              } else if (isMeal) {
+                cardClass = 'bg-pastelYellow/50 border-amber-200/60';
+                badgeHtml = `<span class="text-[10px] bg-white/80 text-amber-700 px-2 py-0.5 rounded-full font-bold">🍚 식사</span>`;
+              } else if (isStudy) {
+                cardClass = 'bg-pastelMint/35 border-pastelMintDeep/30';
+                badgeHtml = `<span class="text-[10px] bg-white/80 text-emerald-700 px-2 py-0.5 rounded-full font-bold">✏️ 자습</span>`;
+              }
+
+              return `
+                <div class="flex items-center gap-3 p-3 rounded-2xl border ${cardClass} shadow-sm">
+                  <div class="text-xs font-bold text-cocoaLight w-[78px] shrink-0">${slot.label}</div>
+                  <div class="flex-1 text-sm font-bold ${ac ? ac.textClass : 'text-cocoa'}">${ac ? ac.name + ' (' + ac.timeText + ')' : labelText}</div>
+                  ${badgeHtml}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setWeeklyDay(d) {
+      state.weeklyDay = d;
+      render();
+    }
+    function setWeeklyMode(mode) {
+      state.weeklyViewMode = mode;
+      render();
+    }
+
+    // =========================================================================
+    // 7. 탭 3: 일간 기록 (상세 자습 기록표 & 시간 자동 합산)
+    // =========================================================================
+    function renderDailyView() {
+      const dateStr = state.selectedDate;
+      const data = loadDayData(dateStr);
+      const totalMins = calcTotalStudyMins(data);
+      const goalTotal = (Number(data.goalHours) || 0) * 60 + (Number(data.goalMins) || 0);
+      const goalPercent = goalTotal > 0 ? Math.min(100, Math.round((totalMins / goalTotal) * 100)) : 0;
+
+      return `
+        <div class="tab-animate space-y-3">
+          <!-- 날짜 선택기 -->
+          <div class="bg-white rounded-3xl p-3 border border-creamDark shadow-sm flex items-center justify-between gap-2">
+            <button onclick="shiftSelectedDate(-1)" class="w-9 h-9 rounded-full bg-cream text-cocoa font-bold flex items-center justify-center active:scale-95">◀</button>
+            <div class="flex flex-col items-center flex-1">
+              <input type="date" value="${dateStr}" min="2027-01-01" max="2027-02-28"
+                onchange="onDateChange(this.value)"
+                class="font-title text-base text-cocoa bg-transparent text-center focus:outline-none cursor-pointer" />
+              <span class="text-[11px] text-cocoaLight">${formatDateKorean(dateStr)} ${HOLIDAYS[dateStr] ? '· ' + HOLIDAYS[dateStr] : ''}</span>
+            </div>
+            <button onclick="shiftSelectedDate(1)" class="w-9 h-9 rounded-full bg-cream text-cocoa font-bold flex items-center justify-center active:scale-95">▶</button>
+          </div>
+
+          <!-- 목표 시간 & 실제 총 자습 시간 자동 계산 카드 -->
+          <div class="bg-white rounded-3xl p-3.5 border border-creamDark shadow-sm space-y-2.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-pastelPeach/50 rounded-2xl p-2.5 text-center">
+                <div class="text-[11px] text-cocoaLight font-bold mb-1">🎯 오늘의 목표 시간</div>
+                <div class="flex items-center justify-center gap-1">
+                  <input type="number" min="0" max="14" value="${data.goalHours ?? 3}"
+                    onchange="updateGoal('goalHours', this.value)"
+                    class="w-10 text-center font-title text-lg bg-white rounded-lg border border-orange-200 text-cocoa py-0.5" />
+                  <span class="text-xs font-bold">시간</span>
+                  <input type="number" min="0" max="59" step="10" value="${data.goalMins ?? 0}"
+                    onchange="updateGoal('goalMins', this.value)"
+                    class="w-10 text-center font-title text-lg bg-white rounded-lg border border-orange-200 text-cocoa py-0.5" />
+                  <span class="text-xs font-bold">분</span>
+                </div>
+              </div>
+              <div class="bg-pastelMint/60 rounded-2xl p-2.5 text-center flex flex-col justify-center">
+                <div class="text-[11px] text-emerald-800 font-bold mb-1">⏱️ 실제 총 자습 시간</div>
+                <div id="totalStudyDisplay" class="font-title text-xl text-emerald-900">${formatMins(totalMins)}</div>
+              </div>
+            </div>
+            <!-- 달성률 바 -->
+            <div>
+              <div class="flex justify-between text-[10.5px] font-bold text-cocoaLight mb-1">
+                <span>목표 달성률</span>
+                <span id="goalPercentText">${goalPercent}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-creamDark rounded-full overflow-hidden">
+                <div id="goalProgressBar" class="h-full bg-pastelMintDeep rounded-full transition-all duration-300" style="width: ${goalPercent}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 시간대별 상세 기록 카드 -->
+          <div class="space-y-2.5">
+            ${TIME_SLOTS.map((slot) => {
+              const ac = getAcademyAtHour(dateStr, slot.hour);
+              const entry = (data.slots && data.slots[slot.hour]) || {};
+              const isMeal = slot.hour === 12 || (slot.hour === 18 && !ac);
+
+              if (ac) {
+                return `
+                  <div class="rounded-2xl p-3 border ${ac.bgClass} ${ac.borderClass}/40 shadow-sm flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <div class="text-[11px] font-bold ${ac.textClass} w-[74px] shrink-0">${slot.label}</div>
+                      <div>
+                        <div class="text-sm font-bold ${ac.textClass}">${ac.icon} ${ac.name}</div>
+                        <div class="text-[10.5px] ${ac.textClass}/80">학원 수업 시간 (${ac.timeText})</div>
+                      </div>
+                    </div>
+                    <label class="flex items-center gap-1.5 bg-white/80 px-2.5 py-1.5 rounded-xl cursor-pointer shrink-0">
+                      <input type="checkbox" class="cute-checkbox blue" ${entry.attended ? 'checked' : ''}
+                        onchange="updateSlotField(${slot.hour}, 'attended', this.checked)" />
+                      <span class="text-[11px] font-bold ${ac.textClass}">출석</span>
+                    </label>
+                  </div>
+                `;
+              }
+
+              return `
+                <div class="bg-white rounded-2xl p-3 border ${entry.done ? 'border-pastelMintDeep bg-pastelMint/15' : 'border-creamDark'} shadow-sm space-y-2 transition">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-cocoa bg-creamDark/60 px-2 py-0.5 rounded-lg">${slot.label}</span>
+                      ${isMeal ? `<span class="text-[10.5px] text-amber-700 bg-pastelYellow px-2 py-0.5 rounded-full font-bold">🍚 식사·휴식</span>` : ''}
+                    </div>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                      <span class="text-[11px] font-bold text-cocoaLight">완료</span>
+                      <input type="checkbox" class="cute-checkbox mint" ${entry.done ? 'checked' : ''}
+                        onchange="updateSlotField(${slot.hour}, 'done', this.checked)" />
+                    </label>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1.5">
+                    <input type="text" placeholder="과목 / 교재명" value="${entry.subject || ''}"
+                      oninput="updateSlotField(${slot.hour}, 'subject', this.value)"
+                      class="col-span-5 text-xs bg-cream/70 border border-creamDark rounded-xl px-2.5 py-2 focus:outline-none focus:border-pastelPinkDeep" />
+                    <input type="text" placeholder="p. ~ p." value="${entry.range || ''}"
+                      oninput="updateSlotField(${slot.hour}, 'range', this.value)"
+                      class="col-span-4 text-xs bg-cream/70 border border-creamDark rounded-xl px-2.5 py-2 focus:outline-none focus:border-pastelPinkDeep" />
+                    <div class="col-span-3 relative">
+                      <input type="number" min="0" max="60" placeholder="분" value="${entry.mins || ''}"
+                        oninput="updateSlotField(${slot.hour}, 'mins', this.value)"
+                        class="w-full text-xs bg-cream/70 border border-creamDark rounded-xl pl-2 pr-5 py-2 text-right focus:outline-none focus:border-pastelMintDeep" />
+                      <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-cocoaLight">분</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function onDateChange(val) {
+      if (!val) return;
+      state.selectedDate = val;
+      render();
+    }
+
+    function shiftSelectedDate(delta) {
+      const dt = parseDate(state.selectedDate);
+      dt.setDate(dt.getDate() + delta);
+      const y = dt.getFullYear();
+      const m = dt.getMonth() + 1;
+      const d = dt.getDate();
+      if (y === 2027 && (m === 1 || m === 2)) {
+        state.selectedDate = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        render();
+      } else {
+        showToast('겨울방학 기간(1~2월) 안에서 이동할 수 있어요!');
+      }
+    }
+
+    function updateGoal(field, val) {
+      const data = loadDayData(state.selectedDate);
+      data[field] = Math.max(0, parseInt(val, 10) || 0);
+      saveDayData(state.selectedDate, data);
+      refreshDailyStats(data);
+    }
+
+    function updateSlotField(hour, field, val) {
+      const data = loadDayData(state.selectedDate);
+      if (!data.slots) data.slots = {};
+      if (!data.slots[hour]) data.slots[hour] = {};
+      data.slots[hour][field] = val;
+      saveDayData(state.selectedDate, data);
+      if (field === 'mins') {
+        refreshDailyStats(data);
+      } else if (field === 'done') {
+        render();
+      }
+    }
+
+    function refreshDailyStats(data) {
+      const totalMins = calcTotalStudyMins(data);
+      const goalTotal = (Number(data.goalHours) || 0) * 60 + (Number(data.goalMins) || 0);
+      const pct = goalTotal > 0 ? Math.min(100, Math.round((totalMins / goalTotal) * 100)) : 0;
+
+      const disp = document.getElementById('totalStudyDisplay');
+      const pctText = document.getElementById('goalPercentText');
+      const bar = document.getElementById('goalProgressBar');
+      if (disp) disp.textContent = formatMins(totalMins);
+      if (pctText) pctText.textContent = `${pct}%`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 8. 탭 4: 체크리스트 & 하루 결산
+    // =========================================================================
+    function renderChecklistView() {
+      const dateStr = state.selectedDate;
+      const data = loadDayData(dateStr);
+      const acList = getAcademiesForDate(dateStr);
+      const prog = calcChecklistProgress(dateStr, data);
+      const stars = data.review?.stars || 0;
+
+      return `
+        <div class="tab-animate space-y-3.5">
+          <!-- 날짜 선택기 -->
+          <div class="bg-white rounded-3xl p-3 border border-creamDark shadow-sm flex items-center justify-between gap-2">
+            <button onclick="shiftSelectedDate(-1)" class="w-9 h-9 rounded-full bg-cream text-cocoa font-bold flex items-center justify-center active:scale-95">◀</button>
+            <div class="flex flex-col items-center flex-1">
+              <span class="font-title text-base text-cocoa">${formatDateKorean(dateStr)}</span>
+              <span class="text-[11px] text-cocoaLight">${HOLIDAYS[dateStr] ? '🎌 ' + HOLIDAYS[dateStr] : '스스로 체크하는 하루 루틴'}</span>
+            </div>
+            <button onclick="shiftSelectedDate(1)" class="w-9 h-9 rounded-full bg-cream text-cocoa font-bold flex items-center justify-center active:scale-95">▶</button>
+          </div>
+
+          <!-- 달성률 프로그레스 바 -->
+          <div class="bg-white rounded-3xl p-4 border border-creamDark shadow-sm">
+            <div class="flex items-end justify-between mb-2">
+              <div>
+                <div class="text-xs font-bold text-cocoaLight">오늘의 미션 달성률</div>
+                <div class="font-title text-2xl text-cocoa">${prog.percent}% <span class="text-sm font-body text-cocoaLight">(${prog.done}/${prog.total})</span></div>
+              </div>
+              <div class="text-2xl">${prog.percent === 100 ? '🎉' : prog.percent >= 50 ? '✨' : '🌱'}</div>
+            </div>
+            <div class="w-full h-3.5 bg-creamDark rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-pastelPinkDeep to-pastelLavenderDeep rounded-full transition-all duration-300" style="width: ${prog.percent}%"></div>
+            </div>
+          </div>
+
+          <!-- 매일 필수 루틴 체크리스트 -->
+          <div class="bg-white rounded-3xl p-4 border border-creamDark shadow-sm space-y-2.5">
+            <h2 class="font-title text-base text-cocoa flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-pastelPinkDeep inline-block"></span> 매일 필수 루틴
+            </h2>
+            <div class="space-y-2">
+              ${DAILY_HABITS.map((h) => {
+                const checked = data.habits && data.habits[h.id];
+                return `
+                  <div class="p-2.5 rounded-2xl border ${checked ? 'bg-pastelPink/25 border-pastelPinkDeep/40' : 'bg-cream/50 border-creamDark'} transition">
+                    <label class="flex items-center gap-2.5 cursor-pointer">
+                      <input type="checkbox" class="cute-checkbox" ${checked ? 'checked' : ''}
+                        onchange="toggleHabit('${h.id}', this.checked)" />
+                      <span class="text-sm flex-1 ${checked ? 'line-through text-cocoaLight' : 'text-cocoa font-medium'}">${h.icon} ${h.label}</span>
+                    </label>
+                    ${
+                      h.hasBook
+                        ? `
+                      <div class="grid grid-cols-3 gap-1.5 mt-2 pl-8">
+                        <input type="text" placeholder="책 제목" value="${data.bookTitle || ''}"
+                          oninput="updateBook('bookTitle', this.value)"
+                          class="col-span-2 text-xs bg-white border border-creamDark rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-pastelPinkDeep" />
+                        <input type="text" placeholder="p. ~ p." value="${data.bookPages || ''}"
+                          oninput="updateBook('bookPages', this.value)"
+                          class="col-span-1 text-xs bg-white border border-creamDark rounded-xl px-2 py-1.5 focus:outline-none focus:border-pastelPinkDeep" />
+                      </div>
+                    `
+                        : ''
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 오늘의 학원 출석 & 숙제 체크 -->
+          <div class="bg-white rounded-3xl p-4 border border-creamDark shadow-sm space-y-2.5">
+            <h2 class="font-title text-base text-cocoa flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-pastelBlueDeep inline-block"></span> 오늘의 학원 출석 & 숙제
+            </h2>
+            ${
+              acList.length === 0
+                ? `<div class="text-xs text-cocoaLight bg-cream/60 rounded-2xl p-3 text-center">오늘은 고정 학원 일정이 없어요 🌿</div>`
+                : `
+              <div class="space-y-2">
+                ${acList
+                  .map((ac) => {
+                    const st = (data.academyCheck && data.academyCheck[ac.id]) || {};
+                    return `
+                      <div class="flex items-center justify-between p-3 rounded-2xl ${ac.bgClass} bg-opacity-70">
+                        <div>
+                          <div class="text-sm font-bold ${ac.textClass}">${ac.icon} ${ac.name}</div>
+                          <div class="text-[11px] ${ac.textClass}/80">${ac.timeText}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <label class="flex items-center gap-1 bg-white/85 px-2 py-1 rounded-xl cursor-pointer">
+                            <input type="checkbox" class="cute-checkbox blue" ${st.attend ? 'checked' : ''}
+                              onchange="toggleAcademyCheck('${ac.id}', 'attend', this.checked)" />
+                            <span class="text-[11px] font-bold ${ac.textClass}">출석</span>
+                          </label>
+                          <label class="flex items-center gap-1 bg-white/85 px-2 py-1 rounded-xl cursor-pointer">
+                            <input type="checkbox" class="cute-checkbox mint" ${st.hw ? 'checked' : ''}
+                              onchange="toggleAcademyCheck('${ac.id}', 'hw', this.checked)" />
+                            <span class="text-[11px] font-bold ${ac.textClass}">숙제</span>
+                          </label>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            `
+            }
+          </div>
+
+          <!-- 오늘의 공부 결산 -->
+          <div class="bg-white rounded-3xl p-4 border border-creamDark shadow-sm space-y-3">
+            <h2 class="font-title text-base text-cocoa flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-pastelLavenderDeep inline-block"></span> 오늘의 공부 결산
+            </h2>
+            <div class="space-y-2.5">
+              <div>
+                <label class="block text-xs font-bold text-cocoaLight mb-1">가장 집중이 잘된 공부</label>
+                <input type="text" placeholder="예: 파인만수학 오답노트 정리" value="${data.review?.bestSubject || ''}"
+                  oninput="updateReview('bestSubject', this.value)"
+                  class="w-full text-sm bg-cream/60 border border-creamDark rounded-xl px-3 py-2 focus:outline-none focus:border-pastelLavenderDeep" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cocoaLight mb-1">내일 이어서 공부할 내용</label>
+                <input type="text" placeholder="예: 영어 단어 30개 외우기, 독서 20p" value="${data.review?.nextPlan || ''}"
+                  oninput="updateReview('nextPlan', this.value)"
+                  class="w-full text-sm bg-cream/60 border border-creamDark rounded-xl px-3 py-2 focus:outline-none focus:border-pastelLavenderDeep" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cocoaLight mb-1">나에게 한마디</label>
+                <textarea rows="2" placeholder="오늘도 수고했어 수린아!"
+                  oninput="updateReview('note', this.value)"
+                  class="w-full text-sm bg-cream/60 border border-creamDark rounded-xl px-3 py-2 focus:outline-none focus:border-pastelLavenderDeep resize-none">${data.review?.note || ''}</textarea>
+              </div>
+              <div class="bg-pastelYellow/60 rounded-2xl p-3 text-center">
+                <div class="text-xs font-bold text-cocoa mb-1.5">오늘의 성취도 별점 (터치해서 색칠해요!)</div>
+                <div class="flex items-center justify-center gap-2">
+                  ${[1, 2, 3, 4, 5]
+                    .map(
+                      (n) => `
+                    <button onclick="setStarRating(${n})" class="text-3xl transition active:scale-125 ${n <= stars ? 'text-amber-400' : 'text-creamDark'}">
+                      ★
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleHabit(id, checked) {
+      const data = loadDayData(state.selectedDate);
+      if (!data.habits) data.habits = {};
+      data.habits[id] = checked;
+      saveDayData(state.selectedDate, data);
+      render();
+    }
+
+    function updateBook(field, val) {
+      const data = loadDayData(state.selectedDate);
+      data[field] = val;
+      saveDayData(state.selectedDate, data);
+    }
+
+    function toggleAcademyCheck(acId, field, checked) {
+      const data = loadDayData(state.selectedDate);
+      if (!data.academyCheck) data.academyCheck = {};
+      if (!data.academyCheck[acId]) data.academyCheck[acId] = {};
+      data.academyCheck[acId][field] = checked;
+      saveDayData(state.selectedDate, data);
+      render();
+    }
+
+    function updateReview(field, val) {
+      const data = loadDayData(state.selectedDate);
+      if (!data.review) data.review = {};
+      data.review[field] = val;
+      saveDayData(state.selectedDate, data);
+    }
+
+    function setStarRating(n) {
+      const data = loadDayData(state.selectedDate);
+      if (!data.review) data.review = {};
+      data.review.stars = n;
+      saveDayData(state.selectedDate, data);
+      render();
+    }
+
+    // =========================================================================
+    // 8-2. 탭 5: 부모 점검 (주간 단위 부모 확인 & PIN 잠금 & 칭찬 도장)
+    // =========================================================================
+    function getParentPin() {
+      return localStorage.getItem(PARENT_PIN_KEY) || '0000';
+    }
+
+    function loadParentWeekData(weekId) {
+      const raw = localStorage.getItem(PARENT_WEEK_PREFIX + weekId);
+      if (raw) {
+        try {
+          return JSON.parse(raw);
+        } catch (e) {
+          console.error('Parent week parse error', e);
+        }
+      }
+      return {
+        dailyConfirm: {}, // { [dateStr]: boolean }
+        coreChecks: {},   // { [itemId]: boolean }
+        comment: '',
+        stamped: false,
+      };
+    }
+
+    function saveParentWeekData(weekId, data) {
+      localStorage.setItem(PARENT_WEEK_PREFIX + weekId, JSON.stringify(data));
+      showSaveIndicator();
+    }
+
+    function renderParentView() {
+      const week = PARENT_WEEKS.find((w) => w.id === state.selectedWeekId) || PARENT_WEEKS[0];
+      const pData = loadParentWeekData(week.id);
+      const locked = !state.parentUnlocked;
+
+      // 선택한 주의 요일별 자습 시간 & 체크리스트 완료 자동 집계
+      let weeklyTotalStudyMins = 0;
+      let dailyCheckTotal = 0;
+      let dailyCheckDone = 0;
+
+      const dayRows = week.dates.map((dateStr) => {
+        const dt = parseDate(dateStr);
+        const dow = DAY_NAMES[dt.getDay()];
+        const m = dt.getMonth() + 1;
+        const d = dt.getDate();
+        const dayData = loadDayData(dateStr);
+        const mins = calcTotalStudyMins(dayData);
+        const prog = calcChecklistProgress(dateStr, dayData);
+
+        weeklyTotalStudyMins += mins;
+        dailyCheckTotal += prog.total;
+        dailyCheckDone += prog.done;
+
+        const isConfirmed = !!(pData.dailyConfirm && pData.dailyConfirm[dateStr]);
+        const holiday = HOLIDAYS[dateStr];
+
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-2xl border ${isConfirmed ? 'bg-pastelMint/25 border-pastelMintDeep/40' : 'bg-cream/50 border-creamDark'} transition">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 text-center rounded-xl py-1 ${dt.getDay() === 0 || holiday ? 'bg-rose-100 text-rose-600' : dt.getDay() === 6 ? 'bg-sky-100 text-sky-700' : 'bg-white text-cocoa'} border border-creamDark/60">
+                <div class="text-[10px] font-bold leading-tight">${m}/${d}</div>
+                <div class="text-xs font-title leading-tight">${dow}</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-cocoa">자습 ${formatMins(mins)} ${holiday ? `<span class="text-[10px] text-rose-500">· ${holiday}</span>` : ''}</div>
+                <div class="text-[11px] text-cocoaLight">체크리스트 ${prog.done}/${prog.total} 완료 (${prog.percent}%)</div>
+              </div>
+            </div>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl ${locked ? 'opacity-60 cursor-not-allowed bg-creamDark/50' : 'bg-white cursor-pointer border border-creamDark'}">
+              <input type="checkbox" class="cute-checkbox mint" ${isConfirmed ? 'checked' : ''} ${locked ? 'disabled' : ''}
+                onchange="toggleParentDaily('${week.id}', '${dateStr}', this.checked)" />
+              <span class="text-[11px] font-bold text-emerald-800">확인</span>
+            </label>
+          </div>
+        `;
+      }).join('');
+
+      // 부모님 주간 달성률 계산 (요일별 확인 + 주간 핵심 5개 항목)
+      const totalParentChecks = week.dates.length + PARENT_CORE_ITEMS.length;
+      let doneParentChecks = 0;
+      week.dates.forEach((ds) => {
+        if (pData.dailyConfirm && pData.dailyConfirm[ds]) doneParentChecks++;
+      });
+      PARENT_CORE_ITEMS.forEach((item) => {
+        if (pData.coreChecks && pData.coreChecks[item.id]) doneParentChecks++;
+      });
+      const parentPercent = totalParentChecks > 0 ? Math.round((doneParentChecks / totalParentChecks) * 100) : 0;
+
+      return `
+        <div class="tab-animate space-y-3.5">
+          <!-- 상단 주차 선택 & PIN 잠금 바 -->
+          <div class="bg-white rounded-3xl p-3.5 border border-creamDark shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">👨‍👩‍👧</span>
+                <div>
+                  <div class="font-title text-base text-cocoa leading-tight">부모님 주간 점검</div>
+                  <div class="text-[10.5px] text-cocoaLight">${locked ? '🔒 잠금 중 (수린이 수정 방지)' : '🔓 잠금 해제됨 (체크 가능)'}</div>
+                </div>
+              </div>
+              <button onclick="toggleParentLock()" class="px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm transition active:scale-95 ${
+                locked ? 'bg-pastelLavender text-purple-900' : 'bg-pastelMint text-emerald-900'
+              }">
+                ${locked ? '🔓 잠금 해제' : '🔒 다시 잠그기'}
+              </button>
+            </div>
+            <select onchange="changeParentWeek(this.value)"
+              class="w-full text-sm font-bold text-cocoa bg-cream border border-creamDark rounded-2xl px-3 py-2.5 focus:outline-none focus:border-pastelLavenderDeep">
+              ${PARENT_WEEKS.map(
+                (w) => `<option value="${w.id}" ${w.id === week.id ? 'selected' : ''}>${w.label}</option>`
+              ).join('')}
+            </select>
+          </div>
+
+          <!-- PIN 안내 및 변경 (잠금 해제 상태에서만 변경 가능) -->
+          ${
+            locked
+              ? `
+            <div class="bg-pastelYellow/70 rounded-2xl p-2.5 border border-amber-200/60 text-[11px] text-cocoa flex items-center gap-2">
+              <span>🔑</span>
+              <span>체크하거나 도장을 찍으려면 <b>잠금 해제</b>를 눌러주세요. (기본 PIN: <b>0000</b>)</span>
+            </div>
+          `
+              : `
+            <div class="flex justify-end">
+              <button onclick="changeParentPin()" class="text-[11px] text-cocoaLight underline hover:text-cocoa">
+                PIN 번호 변경하기
+              </button>
+            </div>
+          `
+          }
+
+          <!-- 주간 달성률 & 총 자습 요약 카드 -->
+          <div class="bg-white rounded-3xl p-4 border border-creamDark shadow-sm space-y-3">
+            <div class="grid grid-cols-2 gap-2.5 text-center">
+              <div class="bg-pastelBlue/50 rounded-2xl p-2.5">
+                <div class="text-[11px] text-sky-900 font-bold">이번 주 총 자습 시간</div>
+                <div class="font-title text-lg text-sky-950">${formatMins(weeklyTotalStudyMins)}</div>
+              </div>
+              <div class="bg-pastelPink/50 rounded-2xl p-2.5">
+                <div class="text-[11px] text-rose-900 font-bold">부모 확인 달성률</div>
+                <div class="font-title text-lg text-rose-950">${parentPercent}% (${doneParentChecks}/${totalParentChecks})</div>
+              </div>
+            </div>
+            <div>
+              <div class="w-full h-3.5 bg-creamDark rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-pastelBlueDeep via-pastelLavenderDeep to-pastelPinkDeep rounded-full transition-all duration-300" style="width: ${parentPercent}%"></div>
+              </div>
+              <div class="text-[10.5px] text-cocoaLight text-right mt-1">주간 체크리스트 누적 완료: ${dailyCheckDone}/${dailyCheckTotal}개</div>
+            </div>
+          </div>
+
+          <!-- 요일별 수행 요약 & 부모 확인 체크 -->
+          <div class="bg-white rounded-3xl p-4 border border-creamDark shadow-sm space-y-2.5">
+            <h2 class="font-title text-base text-cocoa flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-pastelMintDeep inline-block"></span> 요일별 수행 현황 & 확인
+            </h2>
+            <div class="space-y-2">
+              ${dayRows}
+            </div>
+          </div>
+
+          <!-- 주간 핵심 항목 부모 점검 -->
+          <div class="bg-white rounded-3xl p-4 border border-creamDark shadow-sm space-y-2.5">
+            <h2 class="font-title text-base text-cocoa flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-pastelLavenderDeep inline-block"></span> 주간 핵심 항목 점검
+            </h2>
+            <div class="space-y-2">
+              ${PARENT_CORE_ITEMS.map((item) => {
+                const checked = !!(pData.coreChecks && pData.coreChecks[item.id]);
+                return `
+                  <label class="flex items-center justify-between p-2.5 rounded-2xl border transition ${
+                    checked ? 'bg-pastelLavender/35 border-pastelLavenderDeep/50' : 'bg-cream/50 border-creamDark'
+                  } ${locked ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}">
+                    <span class="text-sm font-medium text-cocoa">${item.icon} ${item.label}</span>
+                    <input type="checkbox" class="cute-checkbox lavender" ${checked ? 'checked' : ''} ${locked ? 'disabled' : ''}
+                      onchange="toggleParentCore('${week.id}', '${item.id}', this.checked)" />
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 주간 총평 / 응원 메시지 & 칭찬 도장 -->
+          <div class="bg-white rounded-3xl p-4 border border-creamDark shadow-sm space-y-3 relative overflow-hidden">
+            <h2 class="font-title text-base text-cocoa flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-pastelPinkDeep inline-block"></span> 주간 총평 & 칭찬 도장
+            </h2>
+            <textarea rows="3" placeholder="이번 주 수린이에게 전하는 칭찬과 응원 메시지를 적어주세요!"
+              ${locked ? 'disabled' : ''}
+              oninput="updateParentComment('${week.id}', this.value)"
+              class="w-full text-sm bg-cream/60 border border-creamDark rounded-2xl px-3 py-2.5 focus:outline-none focus:border-pastelPinkDeep resize-none ${locked ? 'opacity-75' : ''}">${pData.comment || ''}</textarea>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <button onclick="toggleParentStamp('${week.id}')" ${locked ? 'disabled' : ''}
+                class="flex-1 py-3 rounded-2xl font-title text-base shadow-sm transition active:scale-95 ${
+                  locked
+                    ? 'bg-creamDark text-cocoaLight cursor-not-allowed'
+                    : pData.stamped
+                    ? 'bg-pastelPink text-rose-800 border-2 border-pastelPinkDeep'
+                    : 'bg-pastelYellow text-amber-900 border-2 border-amber-300'
+                }">
+                ${pData.stamped ? '💮 참 잘했어요! 도장 완료' : '💮 참 잘했어요! 도장 찍기'}
+              </button>
+            </div>
+
+            ${
+              pData.stamped
+                ? `
+              <div class="mt-2 py-2.5 px-4 rounded-2xl bg-rose-50 border-2 border-dashed border-pastelPinkDeep text-center">
+                <div class="font-title text-xl text-rose-500">🎉 참 잘했어요! 🎉</div>
+                <div class="text-xs text-rose-700 mt-0.5">부모님 확인 완료 · 이번 주도 정말 멋졌어, 수린아!</div>
+              </div>
+            `
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function changeParentWeek(weekId) {
+      state.selectedWeekId = weekId;
+      render();
+    }
+
+    function toggleParentLock() {
+      if (state.parentUnlocked) {
+        state.parentUnlocked = false;
+        showToast('부모님 점검이 잠겼습니다.');
+        render();
+        return;
+      }
+      const input = prompt('부모님 PIN 번호 4자리를 입력하세요 (기본값: 0000)');
+      if (input === null) return;
+      if (input === getParentPin()) {
+        state.parentUnlocked = true;
+        showToast('잠금이 해제되었습니다!');
+        render();
+      } else {
+        showToast('PIN 번호가 일치하지 않습니다.');
+      }
+    }
+
+    function changeParentPin() {
+      const next = prompt('새 PIN 번호 4자리를 입력하세요:');
+      if (next === null) return;
+      if (/^\d{4}$/.test(next)) {
+        localStorage.setItem(PARENT_PIN_KEY, next);
+        showToast('PIN 번호가 변경되었습니다.');
+      } else {
+        showToast('숫자 4자리로 입력해 주세요.');
+      }
+    }
+
+    function toggleParentDaily(weekId, dateStr, checked) {
+      const pData = loadParentWeekData(weekId);
+      if (!pData.dailyConfirm) pData.dailyConfirm = {};
+      pData.dailyConfirm[dateStr] = checked;
+      saveParentWeekData(weekId, pData);
+      render();
+    }
+
+    function toggleParentCore(weekId, itemId, checked) {
+      const pData = loadParentWeekData(weekId);
+      if (!pData.coreChecks) pData.coreChecks = {};
+      pData.coreChecks[itemId] = checked;
+      saveParentWeekData(weekId, pData);
+      render();
+    }
+
+    function updateParentComment(weekId, val) {
+      const pData = loadParentWeekData(weekId);
+      pData.comment = val;
+      saveParentWeekData(weekId, pData);
+    }
+
+    function toggleParentStamp(weekId) {
+      const pData = loadParentWeekData(weekId);
+      pData.stamped = !pData.stamped;
+      saveParentWeekData(weekId, pData);
+      showToast(pData.stamped ? '💮 참 잘했어요! 도장이 찍혔어요!' : '도장을 취소했어요.');
+      render();
+    }
+    // 9. 앱 초기화 및 하단 탭 바 이벤트 바인딩
+    // =========================================================================
+    window.onload = function () {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+        });
+      });
+      switchTab('calendar');
+    };
+  </script>
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAtRnjR-F947wU_oK1c-OQSq_bm3iW8uVk",
+    authDomain: "surin-planner.firebaseapp.com",
+    projectId: "surin-planner",
+    storageBucket: "surin-planner.firebasestorage.app",
+    messagingSenderId: "588375905552",
+    appId: "1:588375905552:web:e320fad68d05508a2c4195",
+    measurementId: "G-NNFW6T3130"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>
